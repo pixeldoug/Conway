@@ -1,0 +1,3 @@
+[submodule "automaton-base"]
+	path = automaton-base
+	url = https://github.com/Conway-Research/automaton.git

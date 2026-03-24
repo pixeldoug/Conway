@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskZap — Gerencie tarefas e finanças pelo WhatsApp</title>
+  <meta name="description" content="Adicione tarefas, registre gastos e receba lembretes automáticos diretamente no seu WhatsApp. Simples, rápido e sem instalar app." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #25D366;
+      --green-dark: #128C7E;
+      --green-light: #DCF8C6;
+      --gray-50: #F9FAFB;
+      --gray-100: #F3F4F6;
+      --gray-600: #4B5563;
+      --gray-800: #1F2937;
+      --gray-900: #111827;
+      --radius: 12px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--gray-800);
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2rem;
+      border-bottom: 1px solid var(--gray-100);
+      position: sticky; top: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-weight: 800; font-size: 1.25rem; color: var(--gray-900);
+      text-decoration: none;
+    }
+    .logo span { color: var(--green-dark); }
+    .nav-cta {
+      background: var(--green);
+      color: #fff; font-weight: 600;
+      padding: 0.5rem 1.25rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background .2s;
+    }
+    .nav-cta:hover { background: var(--green-dark); }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 5rem 1.5rem 4rem;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--green-light);
+      color: var(--green-dark);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.3rem 0.85rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.04em;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 800;
+      color: var(--gray-900);
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+    h1 em { color: var(--green-dark); font-style: normal; }
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--gray-600);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 0.9rem 2.5rem;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+      box-shadow: 0 4px 20px rgba(37,211,102,.35);
+    }
+    .hero-cta:hover { background: var(--green-dark); transform: translateY(-2px); }
+    .hero-note { margin-top: 0.85rem; font-size: 0.85rem; color: var(--gray-600); }
+
+    /* DEMO */
+    .demo {
+      background: var(--gray-50);
+      padding: 4rem 1.5rem;
+    }
+    .demo-inner {
+      max-width: 900px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; align-items: center;
+    }
+    @media(max-width: 640px) { .demo-inner { grid-template-columns: 1fr; } }
+    .demo h2 { font-size: 1.75rem; font-weight: 800; margin-bottom: 1rem; }
+    .demo p { color: var(--gray-600); margin-bottom: 1.25rem; }
+    .chat-bubble-wrap {
+      background: #E5DDD5;
+      border-radius: 16px;
+      padding: 1.5rem;
+      display: flex; flex-direction: column; gap: 0.6rem;
+    }
+    .bubble {
+      max-width: 85%;
+      padding: 0.6rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .bubble.user {
+      background: var(--green-light);
+      align-self: flex-end;
+      border-bottom-right-radius: 3px;
+    }
+    .bubble.bot {
+      background: #fff;
+      align-self: flex-start;
+      border-bottom-left-radius: 3px;
+    }
+    .bubble strong { display: block; margin-bottom: 0.15rem; }
+
+    /* FEATURES */
+    .features {
+      padding: 5rem 1.5rem;
+      max-width: 1000px; margin: 0 auto;
+      text-align: center;
+    }
+    .features h2 { font-size: 2rem; font-weight: 800; margin-bottom: 3rem; }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .feature-card {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.5rem;
+      text-align: left;
+    }
+    .feature-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+    .feature-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .feature-card p { font-size: 0.9rem; color: var(--gray-600); }
+
+    /* PRICING */
+    .pricing {
+      background: var(--gray-900);
+      color: #fff;
+      padding: 5rem 1.5rem;
+      text-align: center;
+    }
+    .pricing h2 { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .pricing-sub { color: #9CA3AF; margin-bottom: 3rem; }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      max-width: 860px; margin: 0 auto;
+    }
+    .plan-card {
+      background: #1F2937;
+      border: 1px solid #374151;
+      border-radius: var(--radius);
+      padding: 2rem 1.75rem;
+      text-align: left;
+      position: relative;
+    }
+    .plan-card.featured {
+      border-color: var(--green);
+      box-shadow: 0 0 0 2px var(--green);
+    }
+    .plan-badge {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--green); color: #fff;
+      font-size: 0.7rem; font-weight: 700;
+      padding: 0.2rem 0.8rem; border-radius: 100px;
+      letter-spacing: 0.05em;
+    }
+    .plan-name { font-weight: 700; font-size: 1rem; color: #9CA3AF; margin-bottom: 0.5rem; }
+    .plan-price { font-size: 2.5rem; font-weight: 800; line-height: 1; margin-bottom: 0.25rem; }
+    .plan-price span { font-size: 1rem; font-weight: 500; color: #9CA3AF; }
+    .plan-features { list-style: none; margin: 1.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+    .plan-features li { font-size: 0.9rem; color: #D1D5DB; display: flex; gap: 0.5rem; }
+    .plan-features li::before { content: '✓'; color: var(--green); font-weight: 700; }
+    .plan-btn {
+      display: block; width: 100%;
+      padding: 0.75rem;
+      border-radius: 8px;
+      font-weight: 700; font-size: 0.95rem;
+      text-align: center;
+      cursor: pointer; border: none;
+      text-decoration: none;
+      transition: opacity .2s;
+    }
+    .plan-btn:hover { opacity: .85; }
+    .plan-btn.free { background: #374151; color: #fff; }
+    .plan-btn.paid { background: var(--green); color: #fff; }
+
+    /* FAQ */
+    .faq {
+      padding: 5rem 1.5rem;
+      max-width: 680px; margin: 0 auto;
+    }
+    .faq h2 { font-size: 2rem; font-weight: 800; margin-bottom: 2.5rem; text-align: center; }
+    .faq-item { border-bottom: 1px solid var(--gray-100); padding: 1.25rem 0; }
+    .faq-item summary {
+      font-weight: 600; cursor: pointer; list-style: none;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .faq-item summary::after { content: '+'; font-size: 1.25rem; color: var(--green-dark); }
+    details[open] summary::after { content: '−'; }
+    .faq-item p { margin-top: 0.75rem; color: var(--gray-600); font-size: 0.95rem; }
+
+    /* FOOTER */
+    footer {
+      background: var(--gray-50);
+      border-top: 1px solid var(--gray-100);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.85rem;
+      color: var(--gray-600);
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="logo">⚡ Task<span>Zap</span></a>
+    <a href="#pricing" class="nav-cta">Começar grátis</a>
+  </nav>
+
+  <section class="hero">
+    <div class="badge">🇧🇷 100% em português</div>
+    <h1>Organize sua vida pelo <em>WhatsApp</em></h1>
+    <p class="hero-sub">Crie tarefas, registre gastos e receba lembretes automáticos — tudo mandando uma mensagem. Sem instalar nada.</p>
+    <a href="#pricing" class="hero-cta">📲 Começar gratuitamente</a>
+    <p class="hero-note">Grátis para sempre • Sem cartão de crédito</p>
+  </section>
+
+  <section class="demo">
+    <div class="demo-inner">
+      <div>
+        <h2>Simples como mandar uma mensagem</h2>
+        <p>Você fala em linguagem natural, o TaskZap entende e organiza tudo pra você.</p>
+        <p>Funciona com qualquer WhatsApp, sem instalar app extra.</p>
+      </div>
+      <div class="chat-bubble-wrap">
+        <div class="bubble user">reunião com cliente amanhã 15h</div>
+        <div class="bubble bot">✅ Tarefa adicionada para 15:00:<br>📌 <strong>reunião com cliente</strong></div>
+        <div class="bubble user">gastei 38 reais no almoço</div>
+        <div class="bubble bot">💸 Despesa registrada:<br><strong>R$38,00</strong> em <strong>alimentação</strong></div>
+        <div class="bubble user">resumo do mês</div>
+        <div class="bubble bot">📊 <strong>Resumo — este mês</strong><br>💰 Receitas: R$3.200,00<br>💸 Despesas: R$1.840,00<br>✅ Saldo: R$1.360,00</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <h2>Tudo que você precisa, no WhatsApp</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📌</div>
+        <h3>Tarefas inteligentes</h3>
+        <p>Crie, liste e conclua tarefas em linguagem natural. Com datas e prioridades.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⏰</div>
+        <h3>Lembretes automáticos</h3>
+        <p>Receba alertas no WhatsApp antes do prazo. Nunca esqueça nada importante.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💸</div>
+        <h3>Controle financeiro</h3>
+        <p>Registre gastos e receitas com uma mensagem. Relatórios mensais automáticos.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Relatórios do mês</h3>
+        <p>Veja onde está gastando mais, seu saldo e as principais categorias.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👥</div>
+        <h3>Multi-usuário (Team)</h3>
+        <p>Compartilhe o acesso com até 5 pessoas da sua equipe ou família.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Privado e seguro</h3>
+        <p>Seus dados ficam no seu banco de dados. Nada compartilhado com terceiros.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <h2>Preços simples e honestos</h2>
+    <p class="pricing-sub">Comece grátis, faça upgrade quando precisar.</p>
+    <div class="pricing-grid">
+
+      <div class="plan-card">
+        <div class="plan-name">FREE</div>
+        <div class="plan-price">R$0<span>/mês</span></div>
+        <ul class="plan-features">
+          <li>10 tarefas por mês</li>
+          <li>Lembretes automáticos</li>
+          <li>Comandos em linguagem natural</li>
+        </ul>
+        <a href="https://wa.me/NÚMERO_DO_BOT" class="plan-btn free">Começar grátis</a>
+      </div>
+
+      <div class="plan-card featured">
+        <div class="plan-badge">MAIS POPULAR</div>
+        <div class="plan-name">PRO</div>
+        <div class="plan-price">R$4,70<span>/mês</span></div>
+        <ul class="plan-features">
+          <li>Tarefas ilimitadas</li>
+          <li>Controle financeiro completo</li>
+          <li>Relatórios mensais</li>
+          <li>Extrato semanal</li>
+          <li>Lembretes automáticos</li>
+        </ul>
+        <a href="#" id="btn-pro" class="plan-btn paid">Assinar Pro</a>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-name">TEAM</div>
+        <div class="plan-price">R$19,90<span>/mês</span></div>
+        <ul class="plan-features">
+          <li>Tudo do Pro</li>
+          <li>Até 5 usuários</li>
+          <li>Ideal para equipes e famílias</li>
+        </ul>
+        <a href="#" id="btn-team" class="plan-btn paid">Assinar Team</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>Dúvidas frequentes</h2>
+
+    <details class="faq-item">
+      <summary>Preciso instalar algum app?</summary>
+      <p>Não! Basta adicionar o número do TaskZap no seu WhatsApp e começar a usar. Funciona no WhatsApp normal que você já tem.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Como cancelo a assinatura?</summary>
+      <p>A qualquer momento pelo portal do cliente Stripe (link enviado por email), ou mandando "cancelar assinatura" no WhatsApp.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Posso usar em grupo de WhatsApp?</summary>
+      <p>Atualmente o TaskZap funciona apenas em conversas privadas (1 a 1). Suporte a grupos está no roadmap do plano Team.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Meus dados são seguros?</summary>
+      <p>Sim. Seus dados ficam armazenados em banco de dados encriptado. Não compartilhamos informações com terceiros.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>O plano Free expira?</summary>
+      <p>Não expira! O limite de 10 tarefas é por mês — renova automaticamente no dia 1° de cada mês.</p>
+    </details>
+  </section>
+
+  <footer>
+    <p>© 2025 TaskZap · Feito com ☕ no Brasil · <a href="mailto:oi@taskzap.app">oi@taskzap.app</a></p>
+  </footer>
+
+  <script>
+    // Botões de upgrade via WhatsApp
+    document.getElementById('btn-pro').addEventListener('click', function(e) {
+      e.preventDefault();
+      const phone = prompt('Digite seu número do WhatsApp (com DDD, ex: 11999998888):');
+      if (!phone) return;
+      fetch('/checkout', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ plan: 'pro', phone })
+      })
+      .then(r => r.json())
+      .then(d => { if (d.url) window.location.href = d.url; })
+      .catch(() => alert('Erro ao gerar link. Tente via WhatsApp: assinar pro'));
+    });
+
+    document.getElementById('btn-team').addEventListener('click', function(e) {
+      e.preventDefault();
+      const phone = prompt('Digite seu número do WhatsApp (com DDD, ex: 11999998888):');
+      if (!phone) return;
+      fetch('/checkout', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ plan: 'team', phone })
+      })
+      .then(r => r.json())
+      .then(d => { if (d.url) window.location.href = d.url; })
+      .catch(() => alert('Erro ao gerar link. Tente via WhatsApp: assinar team'));
+    });
+  </script>
+</body>
+</html>
